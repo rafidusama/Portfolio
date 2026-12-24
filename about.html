@@ -48,6 +48,40 @@
 #timeline-tracks .tl-pro.active{ background:var(--red); border-color:var(--red); }
 #timeline-tracks .timeline-label{ width:100%; padding-top:6px; }
 #timeline-tracks .timeline-label.active{ color:var(--red); }
+/* Parallel Evolutions: compact, one screen */
+.sec:has(#timeline-canvas){ padding:20px 0 24px; }
+.sec:has(#timeline-canvas) .sec-head{ margin-bottom:10px; row-gap:6px; }
+.sec:has(#timeline-canvas) .sec-head .h2{ font-size:clamp(1.3rem,2.4vw,1.8rem); margin-top:6px !important; }
+.sec:has(#timeline-canvas) .sec-head .h2 br{ display:none; }
+.sec:has(#timeline-canvas) .sec-head .body-l{ font-size:13px; line-height:1.45; }
+.sec:has(#timeline-canvas) .legend{ padding:6px 0; margin-bottom:6px; }
+.sec:has(#timeline-canvas) .tl-hint{ margin-bottom:6px; font-size:10px; }
+#timeline-year-ruler{ height:26px; }
+.sec:has(#timeline-canvas) .timeline-scroll-container{ padding:6px 10px; }
+#timeline-canvas{ gap:6px; padding:2px 0; }
+#timeline-tracks{ gap:4px; }
+#timeline-tracks .tl-track{ padding:0 0 4px; }
+.sec:has(#timeline-canvas) .detail{ padding:12px 16px; }
+.sec:has(#timeline-canvas) .detail .head{ padding-bottom:8px; margin-bottom:8px; gap:8px; }
+.sec:has(#timeline-canvas) .detail .head .h2{ font-size:1.15rem; margin-top:8px !important; }
+.sec:has(#timeline-canvas) .detail .logo.lg{ height:36px; margin-bottom:8px !important; }
+.sec:has(#timeline-canvas) .detail-grid{ gap:16px; }
+.sec:has(#timeline-canvas) .detail ul.duties li{ padding:6px 0 6px 24px; font-size:13px; line-height:1.4; }
+.sec:has(#timeline-canvas) .detail ul.duties li::before{ top:14px; }
+.sec:has(#timeline-canvas) .detail .label{ font-size:10px; }
+.sec:has(#timeline-canvas) .detail .skills{ gap:6px; }
+.sec:has(#timeline-canvas) #empty-detail-state .h3{ font-size:1rem; }
+@media(max-width:700px){
+  .sec:has(#timeline-canvas){ padding:14px 0 16px; }
+  .sec:has(#timeline-canvas) .sec-head .body-l,.sec:has(#timeline-canvas) .tl-hint,.sec:has(#timeline-canvas) .detail .logo.lg{ display:none; }
+  #timeline-tracks .track-tag{ display:none; }
+  .sec:has(#timeline-canvas) .detail{ padding:10px 12px; }
+  .sec:has(#timeline-canvas) .detail .head{ gap:2px; }
+  .sec:has(#timeline-canvas) .detail ul.duties li{ font-size:12px; padding:4px 0 4px 20px; }
+  .sec:has(#timeline-canvas) .detail ul.duties li::before{ top:11px; width:10px; }
+  .sec:has(#timeline-canvas) .detail-grid{ gap:8px; }
+  .sec:has(#timeline-canvas) .detail .skills .tag{ font-size:9px; padding:2px 6px; }
+}
 </style>
 <script>(function(){var p=location.pathname;if(/\.html$/.test(p)){history.replaceState(null,"",p.replace(/(index)?\.html$/,"")||"/");}})();</script>
 </head>
@@ -69,8 +103,7 @@
 <section class="page-head" style="border-top:0">
   <div class="wrap grid">
     <div class="c-1-8">
-      <span class="label">Profile &amp; Biography</span>
-      <h1 class="h1" style="margin:20px 0 32px">About<br/><span class="red">Usama Rafid</span></h1>
+      <h1 class="h1" style="margin:0 0 32px">About<br/><span class="red">Usama Rafid</span></h1>
       <p class="body-l grey measure" style="margin-top:24px">Usama Rafid is a journalist, lecturer, and researcher based in Dhaka. His work spans journalism, higher education, and media research.</p>
       <p style="margin-top:32px"><a href="mailto:rafidusama@gmail.com?cc=usama.rafid@ulab.edu.bd" class="btn">Get in touch ↗</a></p>
     </div>
@@ -338,7 +371,7 @@ const TIMELINE_DATA = {
             }
         };
 
-const BASE = 2016, MIN_END = 2026, YEAR_W = 240;
+const BASE = 2016, MIN_END = 2026, YEAR_W = 210;
 const TONES = { "bg-acad-color": "acad", "bg-ulab-color": "ulab", "bg-roar-color": "roar", "bg-tbs-color": "tbs", "bg-coastal-color": "coastal", "bg-bigd-color": "bigd", "bg-pib-color": "pib" };
 const LOGOS = { du: "University of Dhaka", roar: "Roar Bangla", tbs: "The Business Standard", coastal: "Coastal Voices", bigd: "BRAC Institute of Governance and Development", pib: "Press Institute Bangladesh", ulab: "University of Liberal Arts Bangladesh" };
 const logoOf = k => (k === "bss" || k === "mss") ? "du" : k.indexOf("roar") === 0 ? "roar" : k.indexOf("tbs") === 0 ? "tbs" : (LOGOS[k] ? k : null);
